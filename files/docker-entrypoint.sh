@@ -67,4 +67,4 @@ cat <<EOF > factorio/data/server-adminlist.json
 ["$FACTORIO_ADMIN"]
 EOF
 
-/archi_factorio_expect.exp $ARCHIPELAGO_SERVER $ARCHIPELAGO_PORT
+exec /archi_factorio_expect.exp "$ARCHIPELAGO_SERVER" "$ARCHIPELAGO_PORT"
