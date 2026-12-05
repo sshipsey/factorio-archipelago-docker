@@ -19,6 +19,7 @@ ENV PORT=34197 \
     PUID="$PUID" \
     PGID="$PGID" \
     FACTORIO_VERSION="2.0.32" \
+    ARCHIPELAGO_CLIENT="Factorio Client" \
     ARCHIPELAGO_VERSION="0.5.1" \
     ARCHIPELAGO_SERVER="" \
     ARCHIPELAGO_PORT="" \
@@ -34,5 +35,6 @@ COPY files/*.* /
 
 VOLUME /opt/Archipelago/factorio/mods
 VOLUME /opt/Archipelago/factorio/saves
+VOLUME /opt/Archipelago/custom_worlds
 EXPOSE $PORT/udp $RCON_PORT/tcp
 ENTRYPOINT ["/docker-entrypoint.sh"]
