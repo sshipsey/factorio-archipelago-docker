@@ -26,7 +26,7 @@ ENV PORT=34197 \
     FACTORIO_ADMIN=""
     
 # Archipelago dependencies
-RUN apt-get -q update && apt-get -qy install expect libmtdev1 python3-tk ffmpeg libsm6 libxext6 jq libsdl2-2.0 libsdl2-dev xclip ca-certificates curl pwgen xz-utils procps gettext-base --no-install-recommends
+RUN apt-get -q update && apt-get -qy install adduser expect libmtdev1 python3-tk ffmpeg libsm6 libxext6 jq libsdl2-2.0 libsdl2-dev xclip ca-certificates curl pwgen xz-utils procps gettext-base --no-install-recommends
 
 RUN addgroup --system --gid "$PGID" "$GROUP" \
     && adduser --system --uid "$PUID" --gid "$PGID" --no-create-home --disabled-password --shell /bin/sh "$USER"
