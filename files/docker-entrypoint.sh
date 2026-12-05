@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 ARCHI_DIR="/opt/Archipelago"
 FACTORIO_DIR="$ARCHI_DIR/factorio"
 ARCHI_CACHE_MARKER="$ARCHI_DIR/.archipelago_version"
@@ -11,7 +12,7 @@ else
     echo "📦 Downloading Archipelago $ARCHIPELAGO_VERSION..."
     mkdir -p "$ARCHI_DIR"
 
-    ARCHI_URL=$(curl -sSL "https://api.github.com/repos/ArchipelagoMW/Archipelago/releases/tags/$ARCHIPELAGO_VERSION" \
+    ARCHI_URL=$(curl -fsSL "https://api.github.com/repos/ArchipelagoMW/Archipelago/releases/tags/$ARCHIPELAGO_VERSION" \
       | jq -r '.assets[] | select(.name | contains("linux-x86_64.tar.gz")).browser_download_url')
 
     if [[ -z "$ARCHI_URL" ]]; then
@@ -48,6 +49,17 @@ else
     chown -R "$PUID:$PGID" "$FACTORIO_DIR" /factorio
 fi
 
+mkdir -p "$FACTORIO_DIR/config"
+
+if [ ! -f "$FACTORIO_DIR/config/config.ini" ]; then
+    cat > "$FACTORIO_DIR/config/config.ini" <<EOF
+[path]
+read-data=$ARCHI_DIR/factorio/data
+write-data=$ARCHI_DIR/factorio
+EOF
+
+    chown "$PUID:$PGID" "$FACTORIO_DIR/config/config.ini"
+fi
 
 cd "$ARCHI_DIR"
 
