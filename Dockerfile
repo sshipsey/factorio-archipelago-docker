@@ -1,4 +1,4 @@
-FROM debian:stable-slim AS rcon-builder
+FROM debian:trixie-slim AS rcon-builder
 RUN apt-get -q update \
     && DEBIAN_FRONTEND=noninteractive apt-get -qy install build-essential
 
